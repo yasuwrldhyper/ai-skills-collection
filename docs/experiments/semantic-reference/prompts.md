@@ -79,3 +79,21 @@ Continue the agents from the single-turn trial.
 ```text
 ここまでの変更点、合意事項、提案段階の事項、未決事項を整理してください。
 ```
+
+## Future regression runs
+
+The [historical orchestration and grading requests](./orchestration.md) describe what was sent in the original runs.
+The procedure below is for a new run.
+
+1. Record model and reasoning effort, shared instructions, available tools, and relevant skill versions and file digests.
+   Use the [skill provenance](./skill-provenance.md) to distinguish the original evidence from a later checkout.
+2. Start five fresh agents with the same model, reasoning effort, and tools. Apply the condition definitions from the
+   [lightweight comparison request](./orchestration.md#lightweight-comparison). Inject only the 877-byte SKILL.md body
+   for semantic-reference. Keep the parent history, other answers, and grading instructions out of the answer sessions.
+3. Send the six lightweight prompts above in order to each agent. Keep the same agent within a series.
+   Save each answer body separately from execution metadata. Record the files and byte counts actually read.
+4. Assign anonymous series labels and remove condition names and execution metadata before sending the answer bodies
+   to an independent grader. Use the [historical grader request and clarification](./orchestration.md#lightweight-blind-grader).
+   Reconnect the condition labels after grading.
+5. Record quality scores, example spans, tool calls, elapsed time, and available token totals. Mark missing measurements
+   as unavailable. For a stronger regression signal, repeat each series and report how scores vary.

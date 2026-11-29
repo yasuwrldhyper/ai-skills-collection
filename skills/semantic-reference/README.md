@@ -23,10 +23,46 @@ To install from a checkout, copy this directory into the user skills directory f
 - Codex uses `~/.agents/skills/`.
 - Claude Code uses `~/.claude/skills/`.
 
-Use `$semantic-reference` in Codex or `/semantic-reference` in Claude Code to explicitly invoke the installed
-skill. Global installation makes the skill available across projects. Clients can also select it based on its
-description. For a rule that must apply to every response, place the instruction in the client's always-loaded
-instructions (Codex `AGENTS.md` or Claude Code `CLAUDE.md`).
+## Select the installed skill
+
+Use `$semantic-reference` in Codex or `/semantic-reference` in Claude Code to explicitly invoke the installed skill.
+Global installation makes it available across projects. Automatic selection is a separate mechanism: the client
+may select the skill from its description when the task matches. Mentioning its name in prose or in a global
+instruction file does not guarantee that the client loads the skill body.
+
+## Apply the rule across projects
+
+To load the rule through user-level instructions in every project, append the example below to the file for your client:
+
+- **Codex** — `~/.codex/AGENTS.md` with the default Codex home.
+- **Claude Code** — `~/.claude/CLAUDE.md`.
+
+Keep any existing instructions. Copy the example contents without the code fences and start a new session.
+This loads the instruction text directly without relying on skill selection. The example contains the exact
+tested instruction body.
+
+```text
+人間に参照先の意味を解決させない。
+- 章番号、項番、選択肢ID、タスクIDを単独で参照しない。
+- 同一回答内の参照にも、過去の回答への参照にも適用する。
+- 参照対象は名称または具体的な内容で示す。
+- 番号やIDは補助情報として併記してよい。
+- 番号による文章の構造化は禁止しない。
+- 判断を求める際は、判断対象と必要な背景を示す。
+- 意味が伝わる最小限の表現を使い、不要な繰り返しを避ける。
+
+NG：Aを基準にCを検証します。
+OK：ルールベース推薦を基準にTwo-Towerを検証します。
+
+NG：手順2のログが必要です。
+OK：MA連携時の実験割付ログが必要です。
+
+NG：3.2と4.1を修正しました。
+OK：顧客ID管理と配信結果の回収仕様を修正しました。
+```
+
+See [Codex instruction discovery](https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide#using-agentsmd)
+and [Claude Code memory](https://code.claude.com/docs/en/memory).
 
 ## Scope
 

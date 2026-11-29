@@ -109,4 +109,7 @@ condition relative to baseline cannot be attributed to 877 bytes alone.
 
 Published responses contain the original answer bodies, with execution metadata removed. Local paths, account identifiers, and authentication records are outside the dataset.
 
+The [historical orchestration and grader prompts](./orchestration.md) preserve the original requests.
+The [skill provenance](./skill-provenance.md) records versions, available digests, and gaps in the historical record.
+
 The [packaging smoke checks](./validation.md) record separate observations about client discovery and invocation.
