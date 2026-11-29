@@ -18,6 +18,7 @@ A curated collection of [Claude Code](https://claude.ai/code) skills focused on 
 | [generate-ci](./skills/generate-ci/) | `/generate-ci [path]` | Auto-detects your language and interactively generates GitHub Actions CI workflows |
 | [worktree-implement](./skills/worktree-implement/) | `/worktree-implement <task>` | Creates an isolated `git worktree` environment for each task automatically |
 | [resolve-pr-reviews](./skills/resolve-pr-reviews/) | `/resolve-pr-reviews [PR#]` | Fetches unresolved PR review comments and automates fixes, replies, and push |
+| [semantic-reference](./skills/semantic-reference/) | `/semantic-reference` | Names referenced options, steps, and decisions so readers can follow without looking up IDs |
 | [review-comment-convention](./skills/review-comment-convention/) | `/review-comment-convention` | Interactively configures PR review comment priority conventions |
 
 ### Sample Projects
@@ -116,6 +117,7 @@ To customize interactively with Claude Code:
 │   ├── generate-ci/
 │   ├── resolve-pr-reviews/
 │   ├── review-comment-convention/
+│   ├── semantic-reference/
 │   └── worktree-implement/
 ├── generate-ci/                   # Sample projects for generate-ci skill
 │   └── sample/

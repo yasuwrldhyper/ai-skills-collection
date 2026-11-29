@@ -184,6 +184,7 @@ tests/          → テスト チームメイト
 | `/generate-ci [path]` | 言語・IaC を自動検出し、GitHub Actions CI ワークフローをベストプラクティス（SHA固定・最小権限・カバレッジ可視化・シークレットスキャン）に基づいて対話的に生成 |
 | `/worktree-implement <task>` | タスク説明からブランチ名を自動生成し `git worktree` で独立した実装環境を作成する。`cleanup` 引数でworktreeを削除 |
 | `/resolve-pr-reviews [PR#]` | PRの未解決レビューコメントを取得し、修正実装・リプライ・スレッド解決・pushを自動化する。レビューラリーに最大3回対応 |
+| `/semantic-reference` | 選択肢・手順・過去の判断を名称や具体的な内容で参照する |
 | `/review-comment-convention [setup\|show\|apply <file>]` | PRレビューコメントの優先度規約（P1–P5 または must/imo/nits/fyi）を対話的に設定し、`.github/copilot-instructions.md` と `CLAUDE.md` に書き込む |
 
 ### コミュニティスキル（skills.sh 経由）
